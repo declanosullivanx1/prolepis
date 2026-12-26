@@ -37,4 +37,4 @@ export class MicroWakeWordEngine {
     }
     return null;
   }
-}\n
+}
