@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    Prolepsis Application Shell
+    UUIDv7: 019b5b9c-6706-72f6-8656-45091284cd06
+    SemVer: 10.0.0
+    Timestamp (UTC): 2026-12-26T12:38:00Z
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="description" content="Prolepsis: Retrospective Voice-Triggered Audio and Context Capture Engine.">
+  <title>Prolepsis | Voice Context Engine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Pre-Rendered Semantic ARIA Live Regions (WCAG 2.2 AAA Invariant) -->
+  <div id="aria-assertive-region" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+  <div id="aria-polite-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <!-- Header Bar -->
+    <header class="app-header" role="banner">
+      <div class="logo-group">
+        <div class="pulse-indicator" id="statusIndicator" aria-hidden="true"></div>
+        <h1>Prolepsis <span class="badge" id="engineStatusBadge">STANDBY</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="wakeLockBtn" class="btn-icon" aria-label="Toggle Screen Wake Lock" title="Prevent Sleep (Alt+W)" tabindex="0">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-content" role="main">
+      <!-- Hardware & Filter Control -->
+      <section class="card config-panel" aria-labelledby="hardwareHeading">
+        <h2 id="hardwareHeading" class="sr-only">Hardware & DSP Controls</h2>
+        <div class="control-row">
+          <div class="control-group">
+            <label for="micSelect">Microphone Input</label>
+            <select id="micSelect" class="form-control" tabindex="0"></select>
+          </div>
+          <div class="control-group">
+            <label for="dspProfileSelect">DSP Profile Preset</label>
+            <select id="dspProfileSelect" class="form-control" tabindex="0">
+              <option value="indoor">Indoor / Stationary (80Hz HPF)</option>
+              <option value="outdoor">Outdoor / Walking (180Hz Wind-Cut)</option>
+              <option value="driving">Driving / Transit (250Hz Heavy Cut)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="codecSelect">Target Container Codec</label>
+            <select id="codecSelect" class="form-control" tabindex="0">
+              <option value="audio/wav">Lossless WAV (16-bit Linear PCM)</option>
+              <option value="audio/webm;codecs=opus">WebM / Opus</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-row secondary-controls">
+          <div class="voice-lock-group">
+            <button id="enrollVoiceBtn" class="btn-secondary" tabindex="0">Enroll Voice-Lock (3s)</button>
+            <label class="toggle-label">
+              <input type="checkbox" id="voiceLockToggle" disabled tabindex="0">
+              <span>Enforce Speaker Gate (Cutoff: 0.72)</span>
+            </label>
+          </div>
+          <div id="enrollmentStatus" class="enrollment-status" role="status">No speaker enrolled</div>
+        </div>
+      </section>
+
+      <!-- Oscilloscope & Real-Time Waveform Monitor -->
+      <section class="card monitor-panel" aria-labelledby="monitorHeading">
+        <h2 id="monitorHeading" class="sr-only">Live Acoustic Oscilloscope & Telemetry</h2>
+        <div class="canvas-container">
+          <canvas id="waveformCanvas" width="800" height="160" aria-hidden="true"></canvas>
+          <div id="triggerNotification" class="trigger-banner" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- 8-Cell Telemetry Dashboard -->
+        <div class="monitor-metrics" role="region" aria-label="Acoustic and Environmental Telemetry">
+          <div class="metric"><span class="label">RMS Level:</span> <span id="rmsValue" class="value">-inf dBFS</span></div>
+          <div class="metric"><span class="label">Pitch (F0):</span> <span id="pitchValue" class="value">0 Hz</span></div>
+          <div class="metric"><span class="label">VAD State:</span> <span id="vadStateValue" class="value">QUIET</span></div>
+          <div class="metric"><span class="label">Motion:</span> <span id="motionValue" class="value">Stationary</span></div>
+          <div class="metric"><span class="label">GPS Acc:</span> <span id="gpsValue" class="value">Pending</span></div>
+          <div class="metric"><span class="label">Memory:</span> <span id="memValue" class="value">OPFS Ready</span></div>
+          <div class="metric"><span class="label">Crypto:</span> <span id="cryptoValue" class="value">AES-GCM</span></div>
+          <div class="metric"><span class="label">Pre-Roll:</span> <span id="prerollValue" class="value">3.0s Active</span></div>
+        </div>
+
+        <div class="manual-override-container">
+          <button id="manualTriggerBtn" class="btn-primary-capture" tabindex="0">
+            <span class="record-dot" aria-hidden="true"></span>
+            <span id="manualTriggerLabel">TAP TO RECORD (MANUAL OVERRIDE)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Captured Context Records Stream -->
+      <section class="card records-panel" aria-labelledby="recordsHeading">
+        <div class="records-header">
+          <h2 id="recordsHeading">Captured Context Events</h2>
+          <div class="records-actions">
+            <button id="exportJsonlBtn" class="btn-secondary" tabindex="0">Export JSONL</button>
+            <button id="clearDbBtn" class="btn-danger" tabindex="0">Clear Database</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="searchFilter" class="form-control" placeholder="Search transcripts or UUID... (Press / to focus)" tabindex="0">
+          <select id="tagFilter" class="form-control" tabindex="0">
+            <option value="ALL">All Categories</option>
+            <option value="IDEA">IDEA</option>
+            <option value="NOTE">NOTE</option>
+            <option value="TASK">TASK</option>
+            <option value="MANUAL">MANUAL</option>
+          </select>
+        </div>
+
+        <div id="recordsList" class="records-list" role="region" aria-live="polite">
+          <div class="empty-state">No interactions captured yet. Say "Idea...", "Note...", or "Task..." to trigger.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>\n

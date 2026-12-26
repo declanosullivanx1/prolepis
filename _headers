@@ -1,0 +1,11 @@
+/*
+  # UUIDv7: 019b5b9c-6703-7da3-9323-12093847af03
+  # SemVer: 10.0.0
+  # Timestamp (UTC): 2026-12-26T12:38:00Z
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Permissions-Policy: microphone=(self), geolocation=(self), accelerometer=(self), gyroscope=(self)
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https: wss:;\n

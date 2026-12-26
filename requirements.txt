@@ -1,0 +1,8 @@
+# Prolepsis Local Development & Test Dependencies
+# UUIDv7: 019b5b9c-6702-74b2-8212-5509128fca02
+# SemVer: 10.0.0
+# Timestamp (UTC): 2026-12-26T12:38:00Z
+
+pytest>=8.0.0
+requests>=2.31.0
+urllib3>=2.2.0\n
