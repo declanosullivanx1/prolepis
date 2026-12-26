@@ -103,4 +103,4 @@ export class Database {
       req.onerror = () => reject(req.error);
     });
   }
-}\n
+}
