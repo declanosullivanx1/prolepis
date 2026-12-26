@@ -530,4 +530,4 @@ class ProlepsisApp {
 window.addEventListener('DOMContentLoaded', () => {
   const app = new ProlepsisApp();
   app.init();
-});\n
+});
