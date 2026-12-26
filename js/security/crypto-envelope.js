@@ -66,4 +66,4 @@ export class CryptoEnvelopeManager {
     );
     return new Uint8Array(decrypted);
   }
-}\n
+}
