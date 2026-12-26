@@ -88,4 +88,4 @@ export class AdaptiveSpectralVAD {
       adaptedFloor: Number(avgNoiseEnergy.toFixed(6))
     };
   }
-}\n
+}
