@@ -83,4 +83,4 @@ class AudioRingProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor('audio-ring-processor', AudioRingProcessor);\n
+registerProcessor('audio-ring-processor', AudioRingProcessor);
